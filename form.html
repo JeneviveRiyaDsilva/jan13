@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Animated Click Counter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(120deg, #667eea, #764ba2);
+      background-size: 300% 300%;
+      animation: bgMove 8s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    
+    .counter-box {
+      background: rgba(255, 230, 238, 0.95); 
+      padding: 35px;
+      border-radius: 18px;
+      text-align: center;
+      width: 330px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    
+    #count {
+      font-size: 3.8rem;
+      margin: 20px 0;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #333;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    
+    .pop {
+      animation: pop 0.3s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    
+    .shake {
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    
+    .buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      font-size: 1.2rem;
+      font-family: 'Montserrat', sans-serif;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .plus {
+      background: #4caf50;
+      color: white;
+    }
+
+    .minus {
+      background: #f44336;
+      color: white;
+    }
+
+    .reset {
+      background: #607d8b;
+      color: white;
+      margin-top: 18px;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    #message {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #d32f2f;
+      height: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="counter-box">
+    <h1>Click Counter</h1>
+    <div id="count">0</div>
+
+    <div class="buttons">
+      <button class="minus">−</button>
+      <button class="plus">+</button>
+    </div>
+
+    <button class="reset">Reset</button>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    let count = 0;
+
+    const countDisplay = document.getElementById("count");
+    const message = document.getElementById("message");
+
+    const plusBtn = document.querySelector(".plus");
+    const minusBtn = document.querySelector(".minus");
+    const resetBtn = document.querySelector(".reset");
+
+    function animate(type) {
+      countDisplay.classList.remove("pop", "shake");
+      void countDisplay.offsetWidth; 
+      countDisplay.classList.add(type);
+    }
+
+    function updateUI() {
+      countDisplay.textContent = count;
+
+      if (count > 10) {
+        countDisplay.style.color = "limegreen";
+        countDisplay.style.textShadow = "0 0 10px rgba(76,175,80,0.6)";
+      } else {
+        countDisplay.style.color = "#333";
+        countDisplay.style.textShadow = "none";
+      }
+
+      animate("pop");
+    }
+
+    
+    plusBtn.onclick = () => {
+      count++;
+      message.textContent = "";
+      updateUI();
+    };
+
+    minusBtn.addEventListener("click", () => {
+      if (count > 0) {
+        count--;
+        message.textContent = "";
+        updateUI();
+      } else {
+        message.textContent = "Count cannot go below 0!";
+        animate("shake");
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      count = 0;
+      message.textContent = "";
+      updateUI();
+    });
+
+    
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowUp") {
+        count++;
+        updateUI();
+      } else if (event.key === "ArrowDown") {
+        if (count > 0) {
+          count--;
+          updateUI();
+        } else {
+          animate("shake");
+        }
+      } else if (event.key.toLowerCase() === "r") {
+        count = 0;
+        updateUI();
+      }
+    });
+  </script>
+
+</body>
+</html>
